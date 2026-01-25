@@ -1,0 +1,37 @@
+# --- Visual Studio & C# Junk Files ---
+.vs/
+bin/
+obj/
+*.user
+*.suo
+*.pdb
+*.cache
+
+# Build results
+[Bb]in/
+[Oo]bj/
+
+# Node.js dependencies
+/node_modules/
+
+# Ignore configuration files with secret keys
+appsettings.json
+firebase-key.json
+.env
+
+# --- Firebase & Node.js (Backend) ---
+functions/node_modules/
+node_modules/
+firebase-debug.log
+firestore-debug.log
+ui-debug.log
+.env
+.runtimeconfig.json
+.firebase/
+
+# --- Build Outputs & Installers ---
+# We upload these to the "Releases" tab manually, don't commit them to code
+Releases/
+publish/
+*.nupkg
+*.exe

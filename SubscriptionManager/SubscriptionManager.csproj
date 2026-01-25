@@ -1,0 +1,66 @@
+﻿<Project Sdk="Microsoft.NET.Sdk">
+
+	<PropertyGroup>
+		<OutputType>WinExe</OutputType>
+		<TargetFramework>net8.0-windows</TargetFramework>
+		<Nullable>enable</Nullable>
+		<UseWPF>true</UseWPF>
+		<EnableDefaultApplicationDefinition>false</EnableDefaultApplicationDefinition>
+		<UseWindowsForms>true</UseWindowsForms>
+		<ApplicationIcon>logo.ico</ApplicationIcon>
+		<Version>5.8.1</Version>
+		<Configurations>Release</Configurations>
+		<PackageId>Trackaroo</PackageId>
+		<Authors>Dprathamesh Creations</Authors>
+		<Description>A subscription management application.</Description>
+		<PackageProjectUrl>https://github.com/dprathameshcreations/Trackaroo-App-Release.git</PackageProjectUrl>
+		<BaseOutputPath>E:\SubscriptionManager\SubscriptionManager</BaseOutputPath>
+		<VelopackAppId>Trackaroo</VelopackAppId>
+		<NoWin32Manifest>true</NoWin32Manifest>
+	</PropertyGroup>
+
+	<ItemGroup>
+		<None Remove="appsettings.json" />
+		<None Remove="Icon.ico" />
+		<None Remove="Images\my_logo.png" />
+		<None Remove="logo - Copy.ico" />
+	</ItemGroup>
+
+	<ItemGroup>
+		<!-- REMOVED: Google.Cloud.Firestore package is no longer needed. -->
+		<PackageReference Include="MailKit" Version="4.13.0" />
+		<PackageReference Include="Microsoft.Toolkit.Uwp.Notifications" Version="7.1.3" />
+		<PackageReference Include="System.Formats.Asn1" Version="9.0.8" />
+		<PackageReference Include="Vanara.PInvoke.Shell32" Version="4.1.6" />
+		<PackageReference Include="Velopack" Version="0.0.1298" />
+	</ItemGroup>
+
+	<!-- The problematic COMReference ItemGroup has been deleted -->
+
+	<ItemGroup>
+		<EmbeddedResource Include="appsettings.json">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</EmbeddedResource>
+	</ItemGroup>
+
+	<ItemGroup>
+		<Resource Include="Icon.ico" />
+		<Resource Include="Images\my_logo.png" />
+		<Resource Include="Images\logo.ico">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Resource>
+		<Resource Include="logo.ico">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Resource>
+	</ItemGroup>
+
+	<ItemGroup>
+		<Page Update="Themes\DarkTheme.xaml">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Page>
+		<Page Update="Themes\LightTheme.xaml">
+			<CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+		</Page>
+	</ItemGroup>
+
+</Project>
